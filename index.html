@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Success: Luck or Hard Work? — Interactive English Learning</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FDFBF7',
+            sand: '#F5EFE6',
+            clay: '#C86D51',
+            clayDark: '#A85238',
+            ochre: '#E6A15C',
+            sage: '#5E8B7E',
+            sageDark: '#436B5F',
+            ink: '#2C2A29',
+            muted: '#6E6A66',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2C2A29;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .watercolor-paper {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 224, 150, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(164, 212, 228, 0.35), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(190, 214, 178, 0.4), transparent 55%),
+        #FDFBF7;
+    }
+
+    .story-word {
+      display: inline;
+      padding: 1px 2px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .story-word:hover {
+      background-color: #FDE68A;
+      color: #78350F;
+    }
+    .story-word.active-word {
+      background-color: #F59E0B;
+      color: #FFFFFF;
+    }
+
+    .perspective-1000 { perspective: 1200px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- WELCOME COVER SCREEN                                                  -->
+  <!-- ===================================================================== -->
+  <div id="cover-screen" class="min-h-screen flex flex-col justify-between w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <div class="my-auto bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-amber-200/90">
+      <div class="relative w-full aspect-[21/9] sm:aspect-[24/8] min-h-[180px] max-h-[290px] overflow-hidden watercolor-paper">
+        <div id="cover-svg-wrapper" class="w-full h-full"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-transparent"></div>
+      </div>
+
+      <div class="p-6 sm:p-10 text-center space-y-6 bg-gradient-to-b from-white via-paper to-sand/50">
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-stone-600 mb-2">
+            English House 101 <span class="normal-case font-serif italic font-light tracking-normal text-clayDark ml-1 text-[11px] sm:text-xs">by Ahmad Dahlan (Alan)</span>
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/70">
+            <span>🚀</span> Interactive Lesson
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight">
+            Success: Luck or Hard Work?
+          </h1>
+          <p class="font-serif italic text-base sm:text-lg text-stone-600">
+            Ryan's Perspective on Effort, Opportunity &amp; Future Plans
+          </p>
+        </div>
+
+        <form onsubmit="handleStartLearning(event)" class="max-w-md mx-auto space-y-4 text-left bg-white p-5 sm:p-6 rounded-2xl border border-amber-200 shadow-sm">
+          <div>
+            <label for="cover-student-name" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+              Student Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="cover-student-name"
+              type="text"
+              required
+              placeholder="Type your full name to begin..."
+              oninput="syncStudentName(this.value)"
+              class="w-full px-4 py-3 text-sm sm:text-base rounded-xl border-2 border-amber-300/90 bg-paper focus:bg-white focus:outline-none focus:border-clay transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+          >
+            <span>Start Learning</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN LEARNING WORKSPACE                                               -->
+  <!-- ===================================================================== -->
+  <div id="main-app-container" class="hidden w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col">
+
+    <!-- HEADER & PANORAMIC PAPER-CUT/WATERCOLOR BANNER -->
+    <header class="rounded-3xl overflow-hidden shadow-md border border-amber-200/80 bg-white mb-5">
+      <div class="relative w-full aspect-[24/6] sm:aspect-[28/6] min-h-[145px] max-h-[220px] overflow-hidden watercolor-paper">
+        <svg id="default-watercolor-svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+          <defs>
+            <linearGradient id="paperSkyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C8DFE8" />
+              <stop offset="55%" stop-color="#F7EBD3" />
+              <stop offset="100%" stop-color="#F5DFBC" />
+            </linearGradient>
+            <filter id="cutoutShadow" x="-15%" y="-15%" width="135%" height="145%">
+              <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#2C2A29" flood-opacity="0.18" />
+            </filter>
+          </defs>
+          <rect width="1200" height="320" fill="url(#paperSkyGrad)" />
+          <g fill="#F8F7F2" filter="url(#cutoutShadow)">
+            <ellipse cx="210" cy="76" rx="100" ry="25" />
+            <ellipse cx="640" cy="62" rx="130" ry="28" />
+            <ellipse cx="1015" cy="84" rx="112" ry="25" />
+          </g>
+          <path d="M0,214 Q280,175 580,212 T1200,196 L1200,320 L0,320 Z" fill="#7D9676" />
+          <path d="M0,252 Q360,220 720,254 T1200,236 L1200,320 L0,320 Z" fill="#A1B18E" />
+          <path d="M0,288 Q440,268 860,290 T1200,278 L1200,320 L0,320 Z" fill="#7E8D6F" />
+          <!-- Paper-Cut Open Door of Opportunity -->
+          <g transform="translate(170,115)" filter="url(#cutoutShadow)">
+            <rect x="0" y="0" width="90" height="135" rx="8" fill="#F6F4EE" />
+            <rect x="10" y="10" width="70" height="125" rx="4" fill="#E6A15C" opacity="0.45" />
+            <polygon points="10,10 62,22 62,135 10,135" fill="#D56B4E" />
+            <circle cx="52" cy="76" r="4" fill="#FDE68A" />
+          </g>
+          <!-- Paper-Cut Trophy / Mountain Peak -->
+          <g transform="translate(940,108)" filter="url(#cutoutShadow)">
+            <polygon points="0,135 65,25 130,135" fill="#5E8B7E" />
+            <polygon points="44,62 65,25 86,62 72,54 65,64 58,54" fill="#F8F7F2" />
+            <circle cx="65" cy="14" r="7" fill="#E6A15C" />
+          </g>
+          <!-- Stylized Student -->
+          <g transform="translate(595,198)" filter="url(#cutoutShadow)">
+            <path d="M-16,66 L-16,44 Q-16,28 0,28 Q16,28 16,44 L16,66 Z" fill="#4E878A" />
+            <circle cx="0" cy="14" r="13" fill="#D8AC84" />
+          </g>
+        </svg>
+
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/25 to-stone-900/10 flex flex-col justify-end p-4 sm:p-6">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-200 mb-0.5">Interactive Lesson</span>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">English House 101</h1>
+          <p class="font-serif italic font-light text-white text-xs sm:text-sm">by Ahmad Dahlan (Alan)</p>
+        </div>
+      </div>
+
+      <div class="bg-sand/70 px-4 sm:px-6 py-2.5 border-t border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1">
+          <label for="student-name-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 whitespace-nowrap">Student:</label>
+          <input
+            id="student-name-input"
+            type="text"
+            placeholder="Student name..."
+            oninput="syncStudentName(this.value)"
+            class="w-full max-w-xs px-3 py-1 text-sm font-semibold rounded-xl border border-amber-300/90 bg-white focus:outline-none focus:ring-2 focus:ring-clay/40"
+          />
+        </div>
+        <div class="flex items-center gap-2 text-xs font-medium text-stone-600">
+          <span>Progress:</span>
+          <span id="header-progress-badge" class="px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-950 font-bold">0 / 3 Required</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- UNIFIED HAMBURGER NAVIGATION -->
+    <nav aria-label="Learning Sections" class="relative mb-5">
+      <div class="flex items-center justify-between gap-3 bg-white border border-amber-200/80 rounded-2xl px-4 py-2.5 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Section:</span>
+          <span id="nav-active-label" class="text-sm sm:text-base font-bold text-stone-900 truncate">📖 Read &amp; Tap</span>
+        </div>
+        <button
+          id="hamburger-toggle-btn"
+          type="button"
+          onclick="toggleHamburgerMenu()"
+          aria-expanded="false"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0"
+        >
+          <span id="hamburger-icon">☰</span>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <div id="hamburger-menu-panel" class="hidden absolute right-0 left-0 sm:left-auto sm:w-80 top-full mt-2 z-30 bg-white border-2 border-amber-200 rounded-2xl shadow-xl p-2 space-y-1">
+        <p class="px-3 pt-1.5 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Study &amp; Learn</p>
+        <button type="button" onclick="selectMenuTab('story')" id="tab-btn-story" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-clay text-white"><span>📖 Read &amp; Tap</span></button>
+        <button type="button" onclick="selectMenuTab('flashcards')" id="tab-btn-flashcards" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"><span>🗂️ Flashcards (20)</span></button>
+        <button type="button" onclick="selectMenuTab('grammar')" id="tab-btn-grammar" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"><span>📚 Grammar Notes</span></button>
+        <div class="border-t border-stone-100 my-1"></div>
+        <p class="px-3 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-clayDark">Required Exercises (3)</p>
+        <button type="button" onclick="selectMenuTab('quiz')" id="tab-btn-quiz" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">❓ Comprehension (15)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-quiz" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('builder')" id="tab-btn-builder" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">🧩 Sentence Builder (10)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-builder" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('personal')" id="tab-btn-personal" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">💭 Personal / Opinion (10)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-personal" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <div class="border-t border-stone-100 my-1"></div>
+        <p class="px-3 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-sageDark">Optional Practice (3)</p>
+        <button type="button" onclick="selectMenuTab('verbs')" id="tab-btn-verbs" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">✍️ Irregular Verbs (40)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-stone-100 text-stone-600 font-semibold">Optional</span>
+            <span id="badge-verbs" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('writing')" id="tab-btn-writing" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">📝 Writing (80+ words)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-stone-100 text-stone-600 font-semibold">Optional</span>
+            <span id="badge-writing" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('speaking')" id="tab-btn-speaking" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">🎙️ Speaking (10)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-stone-100 text-stone-600 font-semibold">Optional</span>
+            <span id="badge-speaking" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <div class="border-t border-stone-100 my-1"></div>
+        <button type="button" onclick="selectMenuTab('summary')" id="tab-btn-summary" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"><span>🏆 Result &amp; Send</span></button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: READ & TAP -->
+    <section id="section-story" class="tab-section space-y-4">
+      <div id="howto-story" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
+        <span>💡</span>
+        <p><strong>How to Read &amp; Tap:</strong> Tap or click any word in Ryan's passage to hear American English pronunciation and see its English &amp; Bahasa Indonesia meaning.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <article id="story-container" class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-amber-200/80 font-serif text-base sm:text-lg leading-relaxed text-stone-800 space-y-4"></article>
+        <aside id="story-flashcard-slot" class="lg:col-span-5 lg:sticky lg:top-4 space-y-4"></aside>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="switchTab('grammar')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow transition">
+          Continue to Grammar Notes <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLASHCARDS -->
+    <section id="section-flashcards" class="tab-section hidden space-y-5">
+      <div id="fc-panel-wrapper" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900">Key Words &amp; Phrases (20)</h2>
+          <div class="flex items-center gap-1.5">
+            <span id="fc-counter" class="px-2.5 py-1 rounded-xl bg-sand text-stone-800 font-bold text-xs">1 / 20</span>
+            <button type="button" onclick="shuffleFlashcards()" class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-semibold">🔀 Shuffle</button>
+            <button type="button" onclick="toggleHowTo('flashcards')" class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-flashcards" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Tap the card to flip between the term and definition. Toggle Bahasa Indonesia on the back.
+        </div>
+        <div class="perspective-1000 w-full h-60 sm:h-64 cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="fc-inner" class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-200 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
+              <span id="fc-pos" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-clay/10 text-clay">Noun</span>
+              <h3 id="fc-word" class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Success</h3>
+              <button type="button" onclick="event.stopPropagation(); speakText(currentFlashcard().word, 'en-US')" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-100 border border-amber-200 text-xs font-bold">🔊 Listen Pronunciation</button>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-teal-50 via-white to-emerald-50 border-2 border-sage/40 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sageDark">English Meaning</span>
+              <p id="fc-english" class="font-serif text-base sm:text-lg font-semibold text-stone-900"></p>
+              <button type="button" onclick="event.stopPropagation(); toggleFlashcardIndo()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">
+                🇮🇩 <span id="fc-indo-toggle-label">Show Bahasa Indonesia</span>
+              </button>
+              <div id="fc-indo-box" class="hidden w-full max-w-xs p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+                <span id="fc-indonesian" class="text-sm font-bold text-stone-900"></span>
+                <button type="button" onclick="event.stopPropagation(); speakText(currentFlashcard().indonesian, 'id-ID')" class="text-xs font-semibold text-amber-900 hover:underline">🔊 Dengar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" onclick="prevFlashcard()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs sm:text-sm font-semibold">← Prev</button>
+          <button type="button" onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs sm:text-sm font-bold">🔄 Flip Card</button>
+          <button type="button" onclick="nextFlashcard()" class="px-3.5 py-2 rounded-xl bg-sage hover:bg-sageDark text-white text-xs sm:text-sm font-semibold">Next →</button>
+        </div>
+      </div>
+      <div id="fc-continue-bar" class="flex justify-end">
+        <button onclick="switchTab('grammar')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow">Continue to Grammar Notes →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GRAMMAR NOTES -->
+    <section id="section-grammar" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="border-b border-stone-200 pb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Grammar Notes: Future Plans and Intentions</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Seven expressions (A–G) for talking about future plans, intentions, ambitions, and expectations.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+            <h3 class="font-serif font-bold text-base text-clayDark">A. Will + Base Verb</h3>
+            <p class="text-stone-700">Predictions, promises, decisions. <em>I will work hard to achieve my dreams.</em> Neg: <em>won't</em>. Q: <em>Will you study abroad?</em></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-2">
+            <h3 class="font-serif font-bold text-base text-sageDark">B. Be Going To + Base Verb</h3>
+            <p class="text-stone-700">Already decided plans &amp; intentions. <em>I am going to study business at university.</em> Uses <em>am / is / are</em>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
+            <h3 class="font-serif font-bold text-base text-clayDark">C. Want to + Base Verb</h3>
+            <p class="text-stone-700">Wishes, dreams, desires. <em>I want to become a successful entrepreneur.</em> (<em>he/she/it → wants to</em>)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sand/70 border border-amber-200 space-y-2">
+            <h3 class="font-serif font-bold text-base text-stone-900">D. Plan to + Base Verb</h3>
+            <p class="text-stone-700">Arranged or decided actions. <em>I plan to study business next year.</em></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50/50 border border-teal-200 space-y-2">
+            <h3 class="font-serif font-bold text-base text-sageDark">E. Intend to + Base Verb</h3>
+            <p class="text-stone-700">Serious intention or decision. <em>I intend to work hard.</em></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+            <h3 class="font-serif font-bold text-base text-clayDark">F &amp; G. Hope to / Would Like to</h3>
+            <p class="text-stone-700"><strong>Hope to:</strong> future wish (<em>I hope to become successful one day.</em>)<br/><strong>Would like to:</strong> polite ambition (<em>I would like to become a doctor.</em>)</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-paper border border-amber-200 space-y-1.5 text-xs sm:text-sm text-stone-700">
+          <p class="font-bold text-stone-900">Important Grammar Reminders</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Always use Verb 1 after these expressions (<em>I want to become successful</em>, NOT <em>becoming</em>).</li>
+            <li>Remember subject-verb agreement (<em>I plan to study</em> / <em>She plans to study</em>).</li>
+            <li>Remember <em>am, is,</em> and <em>are</em> with <em>going to</em>.</li>
+            <li>Do not combine <em>will</em> and <em>going to</em> (NOT <em>I will going to study</em>).</li>
+          </ol>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="switchTab('quiz')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow">Continue to Comprehension Quiz →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXERCISE 1 COMPREHENSION QUIZ (15) -->
+    <section id="section-quiz" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 1: Reading Comprehension (15)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Choose the best answer based on Ryan's passage.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm"></span>
+            <button type="button" onclick="toggleHowTo('quiz')" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-quiz" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Answer all 15 questions and click Submit Quiz to reveal your score. Use Change Answers to revise or Reset to clear.
+        </div>
+        <div id="quiz-questions-list" class="space-y-4"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetQuiz()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="quiz-edit-btn" type="button" onclick="enableQuizEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="quiz-submit-btn" type="button" onclick="submitQuiz()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EXERCISE 2 INTERACTIVE SENTENCE BUILDER (10) -->
+    <section id="section-builder" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 2: Interactive Sentence Builder (10)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Tap word tiles to place them in the sentence tray. Tap a tile in the tray to remove it.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="builder-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm"></span>
+            <button type="button" onclick="toggleHowTo('builder')" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-builder" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Assemble each future-plan sentence in order, then click Submit Sentence Builder to grade.
+        </div>
+        <div id="builder-items-list" class="space-y-4"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetBuilder()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="builder-edit-btn" type="button" onclick="enableBuilderEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="builder-submit-btn" type="button" onclick="submitBuilder()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Sentence Builder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: OPTIONAL IRREGULAR VERBS (40 VERBS / 80 PTS) -->
+    <section id="section-verbs" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Irregular Verbs Practice (40 Verbs: V2 &amp; V3)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Optional • Enter both Past Simple (V2) and Past Participle (V3) — 80 points total.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="verbs-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm"></span>
+            <button type="button" onclick="toggleHowTo('verbs')" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-verbs" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Fill both V2 and V3 for any or all 40 irregular verbs. Type directly or click <strong>Show Word Bank</strong> to tap words into the active box. For <em>Be</em>, <em>was/were</em> (or <em>was</em>/<em>were</em>) is accepted for V2 and <em>been</em> for V3.
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="verbs-bank-toggle-btn" onclick="toggleVerbsBank()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300 transition">
+              <span>📦</span> <span id="verbs-bank-toggle-label">Show Word Bank</span>
+            </button>
+            <span id="verbs-active-indicator" class="hidden px-2.5 py-1 rounded-full bg-teal-100 text-teal-900 text-[11px] font-bold">Active: #1 Be (V2)</span>
+          </div>
+          <div id="verbs-bank-panel" class="hidden sticky top-2 z-20 p-3.5 rounded-2xl bg-sand/95 backdrop-blur border border-amber-200 shadow-xs space-y-2 max-h-48 overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-stone-600">Shuffled V2 &amp; V3 Word Bank — tap to fill active box</span>
+              <button type="button" onclick="shuffleVerbsBank()" class="px-2 py-0.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">🔀 Shuffle</button>
+            </div>
+            <div id="verbs-word-bank" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="verbs-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetVerbs()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="verbs-edit-btn" type="button" onclick="enableVerbsEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="verbs-submit-btn" type="button" onclick="submitVerbs()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Irregular Verbs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EXERCISE 3 PERSONAL & OPINION (10) -->
+    <section id="section-personal" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 3: Personal &amp; Opinion (10)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Write full sentences for every question.</p>
+          </div>
+          <span id="personal-status-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">✓ Submitted (10 / 10)</span>
+        </div>
+        <div id="personal-questions-list" class="space-y-3"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetPersonal()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="personal-edit-btn" type="button" onclick="enablePersonalEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="personal-submit-btn" type="button" onclick="submitPersonal()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Personal / Opinion</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8A: OPTIONAL WRITING (80+ WORDS) -->
+    <section id="section-writing" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Writing Practice (Optional, 80+ words)</h2>
+          <span id="writing-word-count-badge" class="px-3 py-1 rounded-xl bg-amber-100 font-bold text-xs sm:text-sm">0 / 80 words</span>
+        </div>
+        <textarea id="writing-textarea" rows="6" oninput="handleWritingInput(this.value)" placeholder="Write a paragraph about your view on luck vs. hard work and your future plans..." class="w-full p-4 rounded-2xl border-2 border-amber-200 bg-paper focus:bg-white focus:outline-none focus:border-sage text-sm"></textarea>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button type="button" onclick="resetWriting()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="writing-edit-btn" type="button" onclick="enableWritingEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Edit</button>
+          <button id="writing-submit-btn" type="button" onclick="submitWriting()" disabled class="px-6 py-3 rounded-2xl bg-stone-300 text-stone-500 font-bold text-sm cursor-not-allowed">Submit Writing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8B: OPTIONAL SPEAKING (10) -->
+    <section id="section-speaking" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="speaking-counter" class="px-3 py-1 rounded-full bg-sand text-stone-700 text-xs font-bold">1 / 10</span>
+          <button type="button" onclick="speakText(currentSpeakingPrompt(), 'en-US')" class="px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">🔊 Listen</button>
+        </div>
+        <h3 id="speaking-question-text" class="font-serif text-lg sm:text-xl font-bold text-stone-900 text-center"></h3>
+        <div id="speaking-transcript-box-wrap" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="speaking-record-btn" onclick="toggleSpeakingRecording()" class="px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs font-bold">
+              🎙️ Record Answer
+            </button>
+            <button type="button" id="speaking-playback-btn" onclick="playbackSpeakingAudio()" disabled class="px-4 py-2 rounded-xl bg-stone-200 text-stone-400 text-xs font-bold cursor-not-allowed">
+              ▶️ Playback
+            </button>
+            <button type="button" onclick="resetSpeakingCurrent()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+              ↺ Reset
+            </button>
+          </div>
+          <p id="speaking-status-msg" class="text-center text-xs text-stone-500">Voice only: tap Record Answer to speak your response.</p>
+          <audio id="speaking-audio-player" class="hidden w-full" controls></audio>
+          <div class="w-full space-y-1">
+            <label for="speaking-transcript-box" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Voice Transcript (read-only)</label>
+            <textarea id="speaking-transcript-box" rows="3" readonly placeholder="Your spoken answer will appear here automatically..." class="w-full p-3 rounded-2xl border-2 border-amber-200 bg-sand/50 text-sm text-stone-800 cursor-not-allowed focus:outline-none"></textarea>
+          </div>
+          <div class="w-full space-y-1">
+            <label for="speaking-correction-box" class="block text-[11px] font-bold uppercase tracking-wider text-clayDark">Correction (optional)</label>
+            <textarea id="speaking-correction-box" rows="2" oninput="saveSpeakingCorrection(this.value)" placeholder="If you wish to edit or fix your transcript, write your correction here..." class="w-full p-3 rounded-2xl border-2 border-amber-200 bg-white text-sm text-stone-800 focus:outline-none focus:border-sage"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-center gap-2">
+          <button type="button" onclick="prevSpeakingPrompt()" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold">← Prev</button>
+          <button type="button" onclick="nextSpeakingPrompt()" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-bold">Next →</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-stone-200">
+          <span id="speaking-status-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">✓ Submitted</span>
+          <button id="speaking-edit-btn" type="button" onclick="enableSpeakingEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="speaking-submit-btn" type="button" onclick="submitSpeaking()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Speaking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: RESULT & SEND -->
+    <section id="section-summary" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="border-b border-stone-200 pb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Result &amp; Send</h2>
+          <p class="text-xs sm:text-sm text-stone-500">Save your PDF report, share via WhatsApp, and automatically send results to your teacher's Gmail.</p>
+        </div>
+
+        <div id="summary-locked-banner" class="bg-amber-50 border border-amber-300 rounded-2xl px-4 py-3 text-xs sm:text-sm text-amber-950 font-medium">
+          Complete and submit all <strong>3 Required Exercises</strong> (Comprehension, Sentence Builder, Personal / Opinion) to unlock <strong>Save PDF</strong> and <strong>Share WhatsApp</strong>.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-paper border border-amber-200 text-xs sm:text-sm">
+          <div>Student: <strong id="report-student-name">Student</strong></div>
+          <div>Date: <strong id="report-date">—</strong></div>
+          <div>Comprehension (15): <strong id="report-quiz-score">0 / 15</strong></div>
+          <div>Sentence Builder (10): <strong id="report-builder-score">0 / 10</strong></div>
+          <div>Irregular Verbs (Optional, 80): <strong id="report-verbs-score">Not submitted</strong></div>
+          <div>Required Total Percent: <strong id="report-total-percent" class="text-clayDark">0%</strong></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="btn-save-pdf" type="button" onclick="savePDFToDevice()" disabled class="flex-1 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold cursor-not-allowed">
+            📄 Save PDF
+          </button>
+          <button id="btn-share-whatsapp" type="button" onclick="shareOnWhatsAppAsPDF()" disabled class="flex-1 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold cursor-not-allowed">
+            💬 Share WhatsApp
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 flex items-center justify-start">
+          <button type="button" onclick="goBackToWelcome()" class="text-xs font-semibold text-stone-500 hover:text-stone-800 px-3 py-1.5 rounded-xl hover:bg-stone-100 transition">
+            ← Close
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBTLE FOOTER (triggers discreet Gmail test on click) -->
+    <footer class="mt-8 pt-4 pb-6 border-t border-amber-200/70 text-center">
+      <button
+        type="button"
+        onclick="sendTestEmail()"
+        class="text-xs text-stone-400 hover:text-stone-600 transition cursor-pointer select-none focus:outline-none"
+      >
+        English House 101 <span class="font-serif italic">by Ahmad Dahlan (Alan)</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- WORD POPOVER -->
+  <div id="word-popover" class="hidden fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-3xl shadow-2xl border-2 border-amber-300 p-5 relative max-w-md w-full">
+      <button onclick="closeWordPopover()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-sm">✕</button>
+      <div class="flex items-center gap-3 mb-2">
+        <button onclick="speakText(state.activePopoverWord, 'en-US')" class="w-10 h-10 rounded-2xl bg-clay text-white">🔊</button>
+        <h3 id="popover-word" class="font-serif text-2xl font-bold capitalize"></h3>
+      </div>
+      <p class="text-sm font-bold text-amber-900 bg-amber-50 p-2.5 rounded-xl mb-2" id="popover-indo"></p>
+      <p class="text-sm text-stone-700 bg-teal-50 p-2.5 rounded-xl" id="popover-eng"></p>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTq8tFS18b8d39tAk9CmFdzGziWlCOFug5SlJQTlPxSh3-mRDDeHtEt230UAtcw0AC/exec";
+    let scriptUrl = DEFAULT_SCRIPT_URL;
+
+    const STORAGE_KEY = "success_luck_or_hard_work_session_v1";
+    const STORY_TITLE = "Success: Luck or Hard Work?";
+
+    const STORY_PARAGRAPHS = [
+      "What makes someone successful? Is it good luck, hard work, or a combination of both? People have different opinions about success. Some believe that successful people are simply lucky. Others think that success comes from hard work, patience, and determination. But which one is more important?",
+      "My name is Ryan, and I am seventeen years old. I often think about success and my future. Some of my friends believe that luck is the most important thing. They say that some people become rich because they were born into wealthy families or met the right people at the right time. They also believe that opportunities do not come to everyone equally.",
+      "I understand their opinions because luck can sometimes change someone's life. For example, a person may meet an important businessman by accident and get a good job. Another person may receive a scholarship and study at a famous university. These opportunities can make life easier.",
+      "However, I believe that hard work is more important in the long run. Imagine two students who want to get excellent grades. One student studies regularly, does homework, and asks questions when something is difficult. The other student only studies one night before an exam. Even if the second student gets lucky and receives easy questions, the first student has a better chance of achieving good results in the future.",
+      "My father often tells me that success does not happen overnight. He started his small business many years ago. At first, he did not have many customers, and he sometimes lost money. However, he continued working, learned from his mistakes, and improved his business. Today, his business is doing much better. I think his story shows that patience and hard work can bring good results.",
+      "Of course, working hard does not guarantee success. Sometimes people do everything correctly but still face problems. They may lose their jobs, fail an examination, or experience unexpected difficulties. This is why I think we also need opportunities, support, and a little luck.",
+      "In the future, I am going to study business at university. I plan to develop my skills, learn from successful people, and perhaps start my own company one day. I intend to work hard and make good decisions.",
+      "For me, luck may open a door, but hard work helps us walk through it. We cannot control everything that happens in life, but we can control our efforts, attitudes, and decisions. That is why I believe we should not wait for luck. We should prepare ourselves for opportunities when they come."
+    ];
+
+    const WORD_DICTIONARY = {
+      "success": { id: "kesuksesan", en: "Achieving something that you want." },
+      "successful": { id: "sukses / berhasil", en: "Having achieved what you wanted." },
+      "luck": { id: "keberuntungan", en: "Good things that happen by chance." },
+      "lucky": { id: "beruntung", en: "Having good luck." },
+      "hard": { id: "keras / giat", en: "With strong effort." },
+      "work": { id: "kerja / usaha", en: "Effort put into achieving something." },
+      "combination": { id: "kombinasi", en: "Two or more things together." },
+      "determination": { id: "tekad", en: "The strong decision to achieve something." },
+      "patience": { id: "kesabaran", en: "Calm endurance over time." },
+      "wealthy": { id: "kaya", en: "Having a lot of money." },
+      "opportunity": { id: "kesempatan / peluang", en: "A chance to do something." },
+      "opportunities": { id: "kesempatan / peluang", en: "Chances to do something." },
+      "equally": { id: "secara merata / sama", en: "In the same way or amount." },
+      "accident": { id: "kebetulan (by accident)", en: "Without planning or expecting something." },
+      "scholarship": { id: "beasiswa", en: "Money given to help pay for education." },
+      "regularly": { id: "secara teratur", en: "Doing something often or at fixed times." },
+      "achieve": { id: "mencapai", en: "To successfully reach a goal." },
+      "achieving": { id: "mencapai", en: "Successfully reaching a goal." },
+      "overnight": { id: "dalam semalam", en: "Very quickly or suddenly." },
+      "customer": { id: "pelanggan", en: "A person who buys something." },
+      "customers": { id: "para pelanggan", en: "People who buy things." },
+      "improve": { id: "meningkatkan / memperbaiki", en: "To become better." },
+      "improved": { id: "memperbaiki", en: "Made better." },
+      "guarantee": { id: "menjamin", en: "To promise that something will happen." },
+      "unexpected": { id: "tak terduga", en: "Something that happens without warning." },
+      "decisions": { id: "keputusan", en: "Choices made after thinking." },
+      "prepare": { id: "mempersiapkan", en: "To get ready for something." },
+      "ourselves": { id: "diri kita sendiri", en: "Refers to 'we'." },
+      "future": { id: "masa depan", en: "The time after now." },
+      "business": { id: "bisnis / usaha", en: "A company or commercial activity." },
+      "university": { id: "universitas", en: "A higher-education institution." },
+      "develop": { id: "mengembangkan", en: "To grow or improve." },
+      "skills": { id: "keterampilan", en: "Abilities learned through practice." },
+      "company": { id: "perusahaan", en: "A business organization." },
+      "intend": { id: "berniat", en: "To have a serious plan or intention." },
+      "plan": { id: "berencana", en: "To decide or arrange in advance." },
+      "control": { id: "mengendalikan", en: "To have power over something." },
+      "efforts": { id: "usaha", en: "Hard work and energy used." },
+      "attitudes": { id: "sikap", en: "Ways of thinking or feeling." },
+      "what": { id: "apa", en: "Used to ask about something." },
+      "makes": { id: "membuat", en: "Causes to become." },
+      "someone": { id: "seseorang", en: "An unspecified person." },
+      "is": { id: "adalah", en: "Present form of 'be'." },
+      "it": { id: "itu", en: "Refers to a thing or idea." },
+      "good": { id: "baik / bagus", en: "Of high quality." },
+      "or": { id: "atau", en: "Connects alternatives." },
+      "a": { id: "sebuah / seorang", en: "One single thing or person." },
+      "of": { id: "dari", en: "Showing connection." },
+      "both": { id: "keduanya", en: "Two things together." },
+      "people": { id: "orang-orang", en: "Human beings in general." },
+      "have": { id: "memiliki", en: "To own or possess." },
+      "different": { id: "berbeda", en: "Not the same." },
+      "opinions": { id: "pendapat", en: "Views or beliefs." },
+      "about": { id: "tentang", en: "Concerning." },
+      "some": { id: "beberapa / sebagian", en: "An unspecified number." },
+      "believe": { id: "percaya", en: "To think something is true." },
+      "that": { id: "bahwa / itu / yang", en: "Introduces a clause or refers to something." },
+      "are": { id: "adalah", en: "Present form of 'be' (plural)." },
+      "simply": { id: "hanya / semata-mata", en: "Merely or easily." },
+      "others": { id: "yang lain", en: "Other people." },
+      "think": { id: "berpikir", en: "To have an opinion." },
+      "comes": { id: "datang / berasal", en: "Originates from." },
+      "from": { id: "dari", en: "Showing origin." },
+      "and": { id: "dan", en: "Connects words or clauses." },
+      "but": { id: "tetapi", en: "Shows contrast." },
+      "which": { id: "yang mana", en: "Asks about choice." },
+      "one": { id: "satu", en: "The number 1 or a person/thing." },
+      "more": { id: "lebih", en: "A greater amount." },
+      "important": { id: "penting", en: "Of great value." },
+      "my": { id: "milik saya", en: "Belonging to me." },
+      "name": { id: "nama", en: "What someone is called." },
+      "ryan": { id: "Ryan", en: "The seventeen-year-old writer." },
+      "i": { id: "saya", en: "The person speaking." },
+      "am": { id: "adalah / berumur", en: "Present form of 'be' with 'I'." },
+      "seventeen": { id: "tujuh belas", en: "The number 17." },
+      "years": { id: "tahun", en: "Periods of 12 months." },
+      "old": { id: "berumur / tua", en: "Having lived for a time." },
+      "often": { id: "sering", en: "Frequently." },
+      "the": { id: "itu (kata sandang)", en: "Refers to a specific noun." },
+      "to": { id: "ke / untuk", en: "Direction or infinitive marker." },
+      "in": { id: "di / dalam", en: "Inside a place or time." },
+      "for": { id: "untuk / bagi", en: "Showing purpose." },
+      "they": { id: "mereka", en: "Refers to people or things." },
+      "we": { id: "kita / kami", en: "The speaker and others." },
+      "can": { id: "bisa / dapat", en: "Be able to." },
+      "not": { id: "tidak", en: "Makes a sentence negative." },
+      "will": { id: "akan", en: "Used for the future." }
+    };
+
+    function lookupWordEntry(rawWord) {
+      const base = (rawWord || "").toLowerCase().replace(/^'+|'+$/g, "");
+      if (WORD_DICTIONARY[base]) return WORD_DICTIONARY[base];
+      const candidates = [
+        base.replace(/ies$/, "y"),
+        base.replace(/ves$/, "f"),
+        base.replace(/(es|s)$/, ""),
+        base.replace(/ing$/, ""),
+        base.replace(/ed$/, "")
+      ];
+      for (const c of candidates) {
+        if (c && WORD_DICTIONARY[c]) return WORD_DICTIONARY[c];
+      }
+      return { id: "kosakata bacaan", en: "Vocabulary from Ryan's passage." };
+    }
+
+    const FLASHCARDS_DATA = [
+      { word: "Success", pos: "Noun", english: "Achieving something that you want.", indonesian: "Kesuksesan" },
+      { word: "Luck", pos: "Noun", english: "Good things that happen by chance.", indonesian: "Keberuntungan" },
+      { word: "Hard work", pos: "Noun Phrase", english: "Putting a lot of effort into something.", indonesian: "Kerja keras" },
+      { word: "Combination", pos: "Noun", english: "Two or more things together.", indonesian: "Kombinasi" },
+      { word: "Determination", pos: "Noun", english: "The strong decision to achieve something.", indonesian: "Tekad" },
+      { word: "Wealthy", pos: "Adjective", english: "Having a lot of money.", indonesian: "Kaya" },
+      { word: "Opportunity", pos: "Noun", english: "A chance to do something.", indonesian: "Kesempatan / peluang" },
+      { word: "Equally", pos: "Adverb", english: "In the same way or amount.", indonesian: "Secara merata" },
+      { word: "By accident", pos: "Phrase", english: "Without planning or expecting something.", indonesian: "Secara kebetulan" },
+      { word: "Scholarship", pos: "Noun", english: "Money given to help someone pay for education.", indonesian: "Beasiswa" },
+      { word: "In the long run", pos: "Phrase", english: "Over a long period of time.", indonesian: "Dalam jangka panjang" },
+      { word: "Regularly", pos: "Adverb", english: "Doing something often or at fixed times.", indonesian: "Secara teratur" },
+      { word: "Achieve", pos: "Verb", english: "To successfully reach a goal.", indonesian: "Mencapai" },
+      { word: "Happen overnight", pos: "Phrase", english: "To happen very quickly.", indonesian: "Terjadi dalam semalam" },
+      { word: "Customer", pos: "Noun", english: "A person who buys something.", indonesian: "Pelanggan" },
+      { word: "Improve", pos: "Verb", english: "To become better.", indonesian: "Meningkatkan" },
+      { word: "Guarantee", pos: "Verb", english: "To promise that something will happen.", indonesian: "Menjamin" },
+      { word: "Unexpected", pos: "Adjective", english: "Something that happens without warning.", indonesian: "Tak terduga" },
+      { word: "Make good decisions", pos: "Phrase", english: "Choose the right things to do.", indonesian: "Membuat keputusan yang baik" },
+      { word: "Prepare yourself", pos: "Phrase", english: "Get ready for something.", indonesian: "Mempersiapkan diri" }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: "How old is Ryan?", options: ["15", "16", "17", "18"], answer: 2 },
+      { q: "What are the two main opinions about success?", options: ["Talent vs. age", "Luck vs. hard work", "Money vs. school", "Travel vs. rest"], answer: 1 },
+      { q: "Why do some people believe that luck is important?", options: ["Because everyone is born equal", "Because some are born wealthy or meet the right people at the right time", "Because studying is useless", "Because jobs are always easy"], answer: 1 },
+      { q: "What are two examples of lucky opportunities mentioned in the passage?", options: ["Winning the lottery and buying a car", "Meeting a businessman by accident and receiving a scholarship", "Finding money and skipping school", "Travelling abroad and eating out"], answer: 1 },
+      { q: "Why does Ryan believe hard work is more important in the long run?", options: ["Because it is always easy", "Because consistent effort gives a better chance of achieving good results", "Because luck never exists", "Because exams are always easy"], answer: 1 },
+      { q: "What do the two students in the example want to achieve?", options: ["A scholarship", "Excellent grades", "A new business", "A sports trophy"], answer: 1 },
+      { q: "How does the first student prepare for examinations?", options: ["Studies only one night before", "Studies regularly, does homework, and asks questions", "Never reads books", "Copies friends"], answer: 1 },
+      { q: "What does Ryan's father do?", options: ["He is a doctor", "He runs a small business", "He is a teacher", "He is a pilot"], answer: 1 },
+      { q: "What problems did his father experience when he started his business?", options: ["Too many customers", "Few customers and sometimes losing money", "He closed on day one", "He had no ideas"], answer: 1 },
+      { q: "How did his father improve his business?", options: ["He gave up", "He waited for luck", "He continued working, learned from mistakes, and improved it", "He borrowed endlessly"], answer: 2 },
+      { q: "Does hard work always guarantee success?", options: ["Yes, always", "No, not always", "Only for students", "Only for businessmen"], answer: 1 },
+      { q: "What are some unexpected difficulties people may experience?", options: ["Getting rich overnight", "Losing jobs, failing exams, or facing unexpected difficulties", "Winning awards", "Getting easy questions"], answer: 1 },
+      { q: "What does Ryan plan to study at university?", options: ["Medicine", "Engineering", "Business", "Law"], answer: 2 },
+      { q: "What does Ryan intend to do to prepare for his future?", options: ["Wait for luck", "Work hard and make good decisions", "Stop learning after school", "Rely only on friends"], answer: 1 },
+      { q: "According to Ryan, what does luck do, and what does hard work help us do?", options: ["Luck closes a door; hard work hides it", "Luck may open a door; hard work helps us walk through it", "Luck does everything", "Hard work is unnecessary"], answer: 1 }
+    ];
+
+    const BUILDER_ITEMS = [
+      { target: ["I", "will", "work", "hard", "to", "achieve", "my", "dreams."], bank: ["dreams.", "work", "I", "to", "my", "will", "hard", "achieve"] },
+      { target: ["I", "am", "going", "to", "study", "business", "at", "university."], bank: ["university.", "going", "I", "business", "am", "study", "to", "at"] },
+      { target: ["She", "is", "going", "to", "start", "her", "own", "company."], bank: ["company.", "is", "She", "own", "to", "start", "going", "her"] },
+      { target: ["I", "want", "to", "become", "a", "successful", "entrepreneur."], bank: ["entrepreneur.", "want", "I", "successful", "to", "become", "a"] },
+      { target: ["He", "plans", "to", "improve", "his", "communication", "skills."], bank: ["skills.", "plans", "He", "his", "to", "improve", "communication"] },
+      { target: ["I", "intend", "to", "work", "hard."], bank: ["hard.", "intend", "I", "to", "work"] },
+      { target: ["She", "hopes", "to", "study", "abroad."], bank: ["abroad.", "hopes", "She", "to", "study"] },
+      { target: ["I", "would", "like", "to", "become", "a", "doctor."], bank: ["doctor.", "would", "I", "a", "to", "like", "become"] },
+      { target: ["I", "won't", "stop", "learning."], bank: ["learning.", "won't", "I", "stop"] },
+      { target: ["Will", "you", "study", "abroad?"], bank: ["abroad?", "you", "Will", "study"] }
+    ];
+
+    const VERBS_40 = [
+      { v1: "Be", v2: ["was/were", "was", "were"], v3: ["been"] },
+      { v1: "Become", v2: ["became"], v3: ["become"] },
+      { v1: "Begin", v2: ["began"], v3: ["begun"] },
+      { v1: "Bring", v2: ["brought"], v3: ["brought"] },
+      { v1: "Build", v2: ["built"], v3: ["built"] },
+      { v1: "Come", v2: ["came"], v3: ["come"] },
+      { v1: "Do", v2: ["did"], v3: ["done"] },
+      { v1: "Find", v2: ["found"], v3: ["found"] },
+      { v1: "Get", v2: ["got"], v3: ["got", "gotten"] },
+      { v1: "Give", v2: ["gave"], v3: ["given"] },
+      { v1: "Go", v2: ["went"], v3: ["gone"] },
+      { v1: "Have", v2: ["had"], v3: ["had"] },
+      { v1: "Know", v2: ["knew"], v3: ["known"] },
+      { v1: "Lose", v2: ["lost"], v3: ["lost"] },
+      { v1: "Make", v2: ["made"], v3: ["made"] },
+      { v1: "Meet", v2: ["met"], v3: ["met"] },
+      { v1: "Take", v2: ["took"], v3: ["taken"] },
+      { v1: "Tell", v2: ["told"], v3: ["told"] },
+      { v1: "Think", v2: ["thought"], v3: ["thought"] },
+      { v1: "Write", v2: ["wrote"], v3: ["written"] },
+      { v1: "Break", v2: ["broke"], v3: ["broken"] },
+      { v1: "Buy", v2: ["bought"], v3: ["bought"] },
+      { v1: "Choose", v2: ["chose"], v3: ["chosen"] },
+      { v1: "Cut", v2: ["cut"], v3: ["cut"] },
+      { v1: "Drink", v2: ["drank"], v3: ["drunk"] },
+      { v1: "Drive", v2: ["drove"], v3: ["driven"] },
+      { v1: "Eat", v2: ["ate"], v3: ["eaten"] },
+      { v1: "Fall", v2: ["fell"], v3: ["fallen"] },
+      { v1: "Feel", v2: ["felt"], v3: ["felt"] },
+      { v1: "Forget", v2: ["forgot"], v3: ["forgotten"] },
+      { v1: "Grow", v2: ["grew"], v3: ["grown"] },
+      { v1: "Hear", v2: ["heard"], v3: ["heard"] },
+      { v1: "Keep", v2: ["kept"], v3: ["kept"] },
+      { v1: "Leave", v2: ["left"], v3: ["left"] },
+      { v1: "Pay", v2: ["paid"], v3: ["paid"] },
+      { v1: "Put", v2: ["put"], v3: ["put"] },
+      { v1: "Read", v2: ["read"], v3: ["read"] },
+      { v1: "Run", v2: ["ran"], v3: ["run"] },
+      { v1: "See", v2: ["saw"], v3: ["seen"] },
+      { v1: "Speak", v2: ["spoke"], v3: ["spoken"] }
+    ];
+
+    const VERBS_BANK_WORDS = Array.from(new Set(VERBS_40.flatMap(v => [v.v2[0], v.v3[0]]))).sort(() => Math.random() - 0.5);
+
+    const PERSONAL_QUESTIONS = [
+      "What does success mean to you?",
+      "Do you think successful people are usually lucky or hardworking? Why?",
+      "Have you ever achieved something because you worked hard? Tell me about it.",
+      "Do you know someone who became successful through hard work? What can you learn from that person?",
+      "Do you think rich people have more opportunities than poor people? Why?",
+      "If you studied hard but still failed an examination, what would you do?",
+      "Can someone become successful without going to university? Explain your opinion.",
+      "Do you think talent is more important than hard work? Why?",
+      "What are you willing to sacrifice to achieve your biggest dream?",
+      "What are your plans for the next five years, and what will you do to achieve them?"
+    ];
+
+    const state = {
+      studentName: "",
+      currentTab: "story",
+      activePopoverWord: "",
+      fcIndex: 0,
+      fcFlipped: false,
+      fcShowIndo: false,
+      quizAnswers: Array(15).fill(null),
+      quizSubmitted: false,
+      quizScore: 0,
+      builderTray: BUILDER_ITEMS.map(() => []),
+      builderSubmitted: false,
+      builderScore: 0,
+      verbAnswers: VERBS_40.map(() => ({ v2: "", v3: "" })),
+      verbsSubmitted: false,
+      verbsScore: 0,
+      verbsBankOpen: false,
+      activeVerbIndex: 0,
+      activeVerbField: "v2",
+      personalAnswers: Array(10).fill(""),
+      personalSubmitted: false,
+      writingText: "",
+      writingWordCount: 0,
+      writingSubmitted: false,
+      speakingIndex: 0,
+      speakingAnswers: Array(10).fill(""),
+      speakingCorrections: Array(10).fill(""),
+      speakingAudioUrls: {},
+      speakingSubmitted: false,
+      speakingRecording: false,
+      mediaRecorder: null,
+      mediaChunks: [],
+      speechRecognizer: null
+    };
+
+    function restoreSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          Object.assign(state, data);
+          if (data.scriptUrl) scriptUrl = data.scriptUrl;
+        }
+      } catch (e) {}
+      if (!Array.isArray(state.verbAnswers) || state.verbAnswers.length !== VERBS_40.length) {
+        state.verbAnswers = VERBS_40.map(() => ({ v2: "", v3: "" }));
+      }
+      state.speakingIndex = 0;
+      state.speakingAnswers = Array.isArray(state.speakingAnswers) ? state.speakingAnswers : Array(10).fill("");
+      state.speakingCorrections = Array.isArray(state.speakingCorrections) ? state.speakingCorrections : Array(10).fill("");
+      state.speakingAudioUrls = {};
+      state.speakingRecording = false;
+      state.mediaRecorder = null;
+      state.mediaChunks = [];
+      state.speechRecognizer = null;
+    }
+
+    function saveSession() {
+      try {
+        const { mediaRecorder, speechRecognizer, ...persistable } = state;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...persistable, scriptUrl }));
+      } catch (e) {}
+    }
+
+    window.onload = function () {
+      restoreSession();
+      const svg = document.getElementById("default-watercolor-svg");
+      const wrap = document.getElementById("cover-svg-wrapper");
+      if (svg && wrap) {
+        const c = svg.cloneNode(true);
+        c.removeAttribute("id");
+        wrap.appendChild(c);
+      }
+
+      renderStory();
+      renderFlashcard();
+      mountFlashcardPanel("story");
+      renderQuiz();
+      renderBuilder();
+      renderVerbs();
+      renderPersonal();
+      renderSpeaking();
+
+      if (state.writingText) {
+        document.getElementById("writing-textarea").value = state.writingText;
+        handleWritingInput(state.writingText);
+      }
+
+      if (state.studentName) {
+        syncStudentName(state.studentName);
+        document.getElementById("cover-screen").classList.add("hidden");
+        document.getElementById("main-app-container").classList.remove("hidden");
+        switchTab(state.currentTab || "story");
+      }
+      updateProgress();
+    };
+
+    function showToast(msg, type = "info") {
+      const c = document.getElementById("toast-container");
+      const d = document.createElement("div");
+      const cls = type === "error" ? "bg-rose-800 text-white" : type === "success" ? "bg-emerald-800 text-white" : "bg-stone-900 text-white";
+      d.className = "pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold " + cls;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => d.remove(), 3000);
+    }
+
+    function toggleHowTo(key) {
+      const el = document.getElementById("howto-" + key);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function syncStudentName(val) {
+      state.studentName = val.trim();
+      ["cover-student-name", "student-name-input"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
+      const r = document.getElementById("report-student-name");
+      if (r) r.textContent = state.studentName || "Student";
+      saveSession();
+    }
+
+    function handleStartLearning(e) {
+      e.preventDefault();
+      if (!state.studentName) return showToast("Please enter your full name.", "error");
+      document.getElementById("cover-screen").classList.add("hidden");
+      document.getElementById("main-app-container").classList.remove("hidden");
+      saveSession();
+      switchTab("story");
+    }
+
+    function goBackToWelcome() {
+      document.getElementById("main-app-container").classList.add("hidden");
+      document.getElementById("cover-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleHamburgerMenu(forceClose) {
+      const panel = document.getElementById("hamburger-menu-panel");
+      const open = forceClose ? false : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      document.getElementById("hamburger-icon").textContent = open ? "✕" : "☰";
+    }
+
+    function selectMenuTab(tab) {
+      toggleHamburgerMenu(true);
+      switchTab(tab);
+    }
+
+    const LABELS = {
+      story: "📖 Read & Tap",
+      flashcards: "🗂️ Flashcards (20)",
+      grammar: "📚 Grammar Notes",
+      quiz: "❓ Comprehension (15)",
+      builder: "🧩 Sentence Builder (10)",
+      verbs: "✍️ Irregular Verbs (40)",
+      personal: "💭 Personal / Opinion (10)",
+      writing: "📝 Writing (80+ words)",
+      speaking: "🎙️ Speaking (10)",
+      summary: "🏆 Result & Send"
+    };
+
+    function switchTab(tab) {
+      state.currentTab = tab;
+      saveSession();
+      if (tab === "story") mountFlashcardPanel("story");
+      if (tab === "flashcards") mountFlashcardPanel("flashcards");
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+      const sec = document.getElementById("section-" + tab);
+      if (sec) sec.classList.remove("hidden");
+      document.getElementById("nav-active-label").textContent = LABELS[tab] || tab;
+      document.querySelectorAll(".menu-tab-btn").forEach(btn => {
+        btn.classList.remove("bg-clay", "text-white");
+        btn.classList.add("text-stone-700", "hover:bg-amber-50");
+      });
+      const activeBtn = document.getElementById("tab-btn-" + tab);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-stone-700", "hover:bg-amber-50");
+        activeBtn.classList.add("bg-clay", "text-white");
+      }
+      if (tab === "summary") updateSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function speakText(text, lang) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const targetLang = lang || "en-US";
+      u.lang = targetLang;
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (voices.length && targetLang.startsWith("en")) {
+        const aeVoice =
+          voices.find(v => /^en[-_]US$/i.test(v.lang)) ||
+          voices.find(v => /en[-_]US/i.test(v.lang)) ||
+          voices.find(v => /US English|American/i.test(v.name));
+        if (aeVoice) u.voice = aeVoice;
+      }
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderStory() {
+      const el = document.getElementById("story-container");
+      el.innerHTML = '<div class="flex items-center justify-between border-b border-amber-200 pb-3"><h2 class="font-serif text-2xl font-bold">' + STORY_TITLE + '</h2><button type="button" onclick="toggleHowTo(\'story\')" class="font-sans text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900">❓ How to</button></div>';
+      STORY_PARAGRAPHS.forEach(para => {
+        const p = document.createElement("p");
+        p.className = "text-justify";
+        para.split(/(\s+)/).forEach(tok => {
+          if (/^\s+$/.test(tok)) return p.appendChild(document.createTextNode(tok));
+          const m = tok.match(/^([“"'(]*)([A-Za-z']+?)([.,!?;:”"')]*)$/);
+          if (!m) return p.appendChild(document.createTextNode(tok));
+          if (m[1]) p.appendChild(document.createTextNode(m[1]));
+          const s = document.createElement("span");
+          s.textContent = m[2];
+          s.className = "story-word";
+          s.onclick = () => {
+            document.querySelectorAll(".story-word").forEach(x => x.classList.remove("active-word"));
+            s.classList.add("active-word");
+            const d = lookupWordEntry(m[2]);
+            state.activePopoverWord = m[2];
+            document.getElementById("popover-word").textContent = m[2];
+            document.getElementById("popover-indo").textContent = "🇮🇩 " + d.id;
+            document.getElementById("popover-eng").textContent = "🇬🇧 " + d.en;
+            document.getElementById("word-popover").classList.remove("hidden");
+            speakText(m[2], "en-US");
+          };
+          p.appendChild(s);
+          if (m[3]) p.appendChild(document.createTextNode(m[3]));
+        });
+        el.appendChild(p);
+      });
+    }
+    function closeWordPopover() { document.getElementById("word-popover").classList.add("hidden"); }
+
+    function currentFlashcard() { return FLASHCARDS_DATA[state.fcIndex]; }
+    function mountFlashcardPanel(target) {
+      const panel = document.getElementById("fc-panel-wrapper");
+      const slot = document.getElementById("story-flashcard-slot");
+      const bar = document.getElementById("fc-continue-bar");
+      const sec = document.getElementById("section-flashcards");
+      if (target === "story" && panel.parentElement !== slot) slot.appendChild(panel);
+      if (target === "flashcards" && panel.parentElement !== sec) sec.insertBefore(panel, bar);
+    }
+    function renderFlashcard() {
+      const c = currentFlashcard();
+      document.getElementById("fc-counter").textContent = (state.fcIndex + 1) + " / 20";
+      document.getElementById("fc-pos").textContent = c.pos;
+      document.getElementById("fc-word").textContent = c.word;
+      document.getElementById("fc-english").textContent = c.english;
+      document.getElementById("fc-indonesian").textContent = c.indonesian;
+      document.getElementById("fc-indo-box").classList.toggle("hidden", !state.fcShowIndo);
+      document.getElementById("fc-indo-toggle-label").textContent = state.fcShowIndo ? "Hide Bahasa Indonesia" : "Show Bahasa Indonesia";
+      document.getElementById("fc-inner").classList.toggle("is-flipped", state.fcFlipped);
+    }
+    function flipFlashcard() { state.fcFlipped = !state.fcFlipped; renderFlashcard(); }
+    function toggleFlashcardIndo() { state.fcShowIndo = !state.fcShowIndo; renderFlashcard(); }
+    function nextFlashcard() { state.fcIndex = (state.fcIndex + 1) % 20; state.fcFlipped = false; renderFlashcard(); }
+    function prevFlashcard() { state.fcIndex = (state.fcIndex - 1 + 20) % 20; state.fcFlipped = false; renderFlashcard(); }
+    function shuffleFlashcards() { FLASHCARDS_DATA.sort(() => Math.random() - 0.5); state.fcIndex = 0; state.fcFlipped = false; renderFlashcard(); }
+
+    function renderQuiz() {
+      const list = document.getElementById("quiz-questions-list");
+      list.innerHTML = "";
+      QUIZ_QUESTIONS.forEach((item, qi) => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2";
+        card.innerHTML = '<p class="font-semibold text-sm sm:text-base">' + (qi + 1) + '. ' + item.q + '</p>';
+        const g = document.createElement("div");
+        g.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        item.options.forEach((opt, oi) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.disabled = state.quizSubmitted;
+          let cls = "text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ";
+          if (!state.quizSubmitted) cls += state.quizAnswers[qi] === oi ? "bg-amber-100 border-clay font-bold" : "bg-white border-stone-200";
+          else cls += oi === item.answer ? "bg-emerald-100 border-emerald-500 font-bold" : state.quizAnswers[qi] === oi ? "bg-rose-100 border-rose-500" : "bg-white/60 border-stone-200 text-stone-400";
+          b.className = cls;
+          b.textContent = String.fromCharCode(65 + oi) + ". " + opt;
+          b.onclick = () => { state.quizAnswers[qi] = oi; saveSession(); renderQuiz(); };
+          g.appendChild(b);
+        });
+        card.appendChild(g);
+        list.appendChild(card);
+      });
+    }
+    function submitQuiz() {
+      if (state.quizAnswers.includes(null)) return showToast("Answer all 15 questions first.", "error");
+      state.quizScore = QUIZ_QUESTIONS.reduce((s, q, i) => s + (state.quizAnswers[i] === q.answer ? 1 : 0), 0);
+      state.quizSubmitted = true;
+      document.getElementById("quiz-score-banner").textContent = "Score: " + state.quizScore + " / 15";
+      document.getElementById("quiz-score-banner").classList.remove("hidden");
+      document.getElementById("quiz-submit-btn").classList.add("hidden");
+      document.getElementById("quiz-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-quiz").classList.remove("hidden");
+      saveSession();
+      renderQuiz();
+      updateProgress();
+      showToast("Comprehension Quiz submitted!", "success");
+    }
+    function enableQuizEdit() {
+      state.quizSubmitted = false;
+      document.getElementById("quiz-score-banner").classList.add("hidden");
+      document.getElementById("quiz-submit-btn").classList.remove("hidden");
+      document.getElementById("quiz-edit-btn").classList.add("hidden");
+      saveSession();
+      renderQuiz();
+    }
+    function resetQuiz() {
+      state.quizAnswers = Array(15).fill(null);
+      state.quizSubmitted = false;
+      state.quizScore = 0;
+      document.getElementById("quiz-score-banner").classList.add("hidden");
+      document.getElementById("quiz-submit-btn").classList.remove("hidden");
+      document.getElementById("quiz-edit-btn").classList.add("hidden");
+      document.getElementById("badge-quiz").classList.add("hidden");
+      saveSession();
+      renderQuiz();
+      updateProgress();
+      showToast("Comprehension Quiz reset.", "info");
+    }
+
+    function renderBuilder() {
+      const list = document.getElementById("builder-items-list");
+      list.innerHTML = "";
+      BUILDER_ITEMS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2.5";
+        const tray = state.builderTray[idx];
+        const trayDiv = document.createElement("div");
+        trayDiv.className = "min-h-[46px] p-2.5 rounded-xl bg-white border-2 border-dashed border-amber-300 flex flex-wrap gap-1.5 items-center";
+        trayDiv.innerHTML = '<span class="text-xs font-bold text-stone-400 mr-1">' + (idx + 1) + '.</span>';
+        tray.forEach((tok, ti) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.disabled = state.builderSubmitted;
+          chip.className = "px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-bold";
+          chip.textContent = tok;
+          chip.onclick = () => { tray.splice(ti, 1); saveSession(); renderBuilder(); };
+          trayDiv.appendChild(chip);
+        });
+        card.appendChild(trayDiv);
+
+        const bankDiv = document.createElement("div");
+        bankDiv.className = "flex flex-wrap gap-1.5";
+        item.bank.forEach(tok => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.disabled = state.builderSubmitted;
+          b.className = "px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold";
+          b.textContent = tok;
+          b.onclick = () => { tray.push(tok); saveSession(); renderBuilder(); };
+          bankDiv.appendChild(b);
+        });
+        card.appendChild(bankDiv);
+
+        if (state.builderSubmitted) {
+          const ok = tray.join(" ") === item.target.join(" ");
+          const fb = document.createElement("p");
+          fb.className = "text-xs font-bold " + (ok ? "text-emerald-700" : "text-rose-700");
+          fb.textContent = ok ? "✓ Correct!" : "Expected: " + item.target.join(" ");
+          card.appendChild(fb);
+        }
+        list.appendChild(card);
+      });
+    }
+    function submitBuilder() {
+      state.builderScore = BUILDER_ITEMS.reduce((s, item, i) => s + (state.builderTray[i].join(" ") === item.target.join(" ") ? 1 : 0), 0);
+      state.builderSubmitted = true;
+      document.getElementById("builder-score-banner").textContent = "Score: " + state.builderScore + " / 10";
+      document.getElementById("builder-score-banner").classList.remove("hidden");
+      document.getElementById("builder-submit-btn").classList.add("hidden");
+      document.getElementById("builder-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-builder").classList.remove("hidden");
+      saveSession();
+      renderBuilder();
+      updateProgress();
+      showToast("Sentence Builder submitted!", "success");
+    }
+    function enableBuilderEdit() {
+      state.builderSubmitted = false;
+      document.getElementById("builder-score-banner").classList.add("hidden");
+      document.getElementById("builder-submit-btn").classList.remove("hidden");
+      document.getElementById("builder-edit-btn").classList.add("hidden");
+      saveSession();
+      renderBuilder();
+    }
+    function resetBuilder() {
+      state.builderTray = BUILDER_ITEMS.map(() => []);
+      state.builderSubmitted = false;
+      state.builderScore = 0;
+      document.getElementById("builder-score-banner").classList.add("hidden");
+      document.getElementById("builder-submit-btn").classList.remove("hidden");
+      document.getElementById("builder-edit-btn").classList.add("hidden");
+      document.getElementById("badge-builder").classList.add("hidden");
+      saveSession();
+      renderBuilder();
+      updateProgress();
+      showToast("Sentence Builder reset.", "info");
+    }
+
+    function renderVerbs() {
+      const bankPanel = document.getElementById("verbs-bank-panel");
+      const bankLabel = document.getElementById("verbs-bank-toggle-label");
+      const indicator = document.getElementById("verbs-active-indicator");
+      const bankEl = document.getElementById("verbs-word-bank");
+      if (bankPanel) bankPanel.classList.toggle("hidden", !state.verbsBankOpen);
+      if (bankLabel) bankLabel.textContent = state.verbsBankOpen ? "Hide Word Bank" : "Show Word Bank";
+      if (indicator) {
+        indicator.classList.toggle("hidden", !state.verbsBankOpen || state.verbsSubmitted);
+        indicator.textContent = "Active: #" + (state.activeVerbIndex + 1) + " " + VERBS_40[state.activeVerbIndex].v1 + " (" + state.activeVerbField.toUpperCase() + ")";
+      }
+      if (bankEl) {
+        bankEl.innerHTML = "";
+        VERBS_BANK_WORDS.forEach(word => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = state.verbsSubmitted;
+          btn.textContent = word;
+          btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold border transition bg-white hover:bg-teal-100 text-stone-800 border-sage/40 active:scale-95";
+          btn.onclick = () => insertVerbFromBank(word);
+          bankEl.appendChild(btn);
+        });
+      }
+
+      const list = document.getElementById("verbs-questions-list");
+      list.innerHTML = "";
+      VERBS_40.forEach((v, i) => {
+        const card = document.createElement("div");
+        const isRowActive = !state.verbsSubmitted && state.verbsBankOpen && state.activeVerbIndex === i;
+        card.className = "p-3.5 rounded-2xl border flex items-center justify-between gap-2 transition " + (isRowActive ? "border-sage bg-teal-50/40" : "border-stone-200 bg-paper/60");
+        card.innerHTML = '<span class="font-serif font-bold text-sm">' + (i + 1) + '. ' + v.v1 + '</span>';
+        const box = document.createElement("div");
+        box.className = "flex gap-1.5";
+        const i2 = document.createElement("input");
+        i2.placeholder = "V2";
+        i2.disabled = state.verbsSubmitted;
+        i2.value = state.verbAnswers[i].v2;
+        const isV2Active = isRowActive && state.activeVerbField === "v2";
+        i2.className = "w-24 px-2 py-1 rounded-lg border text-xs font-bold text-center focus:outline-none " + (isV2Active ? "border-sage ring-2 ring-sage/30 bg-white" : "border-stone-300 bg-white");
+        i2.onfocus = () => { state.activeVerbIndex = i; state.activeVerbField = "v2"; updateActiveVerbIndicator(); };
+        i2.oninput = e => { state.verbAnswers[i].v2 = e.target.value; saveSession(); };
+        const i3 = document.createElement("input");
+        i3.placeholder = "V3";
+        i3.disabled = state.verbsSubmitted;
+        i3.value = state.verbAnswers[i].v3;
+        const isV3Active = isRowActive && state.activeVerbField === "v3";
+        i3.className = "w-24 px-2 py-1 rounded-lg border text-xs font-bold text-center focus:outline-none " + (isV3Active ? "border-sage ring-2 ring-sage/30 bg-white" : "border-stone-300 bg-white");
+        i3.onfocus = () => { state.activeVerbIndex = i; state.activeVerbField = "v3"; updateActiveVerbIndicator(); };
+        i3.oninput = e => { state.verbAnswers[i].v3 = e.target.value; saveSession(); };
+        if (state.verbsSubmitted) {
+          const ok2 = v.v2.includes(state.verbAnswers[i].v2.trim().toLowerCase());
+          const ok3 = v.v3.includes(state.verbAnswers[i].v3.trim().toLowerCase());
+          i2.className += ok2 ? " bg-emerald-100 border-emerald-500" : " bg-rose-100 border-rose-500";
+          i3.className += ok3 ? " bg-emerald-100 border-emerald-500" : " bg-rose-100 border-rose-500";
+        }
+        box.append(i2, i3);
+        card.appendChild(box);
+        list.appendChild(card);
+      });
+    }
+    function toggleVerbsBank() { state.verbsBankOpen = !state.verbsBankOpen; renderVerbs(); }
+    function shuffleVerbsBank() { VERBS_BANK_WORDS.sort(() => Math.random() - 0.5); renderVerbs(); }
+    function updateActiveVerbIndicator() {
+      const indicator = document.getElementById("verbs-active-indicator");
+      if (indicator && state.verbsBankOpen && !state.verbsSubmitted) {
+        indicator.textContent = "Active: #" + (state.activeVerbIndex + 1) + " " + VERBS_40[state.activeVerbIndex].v1 + " (" + state.activeVerbField.toUpperCase() + ")";
+      }
+    }
+    function insertVerbFromBank(word) {
+      if (state.verbsSubmitted) return;
+      state.verbAnswers[state.activeVerbIndex][state.activeVerbField] = word;
+      if (state.activeVerbField === "v2") {
+        state.activeVerbField = "v3";
+      } else {
+        const nextIdx = state.verbAnswers.findIndex((a, idx) => idx > state.activeVerbIndex && (!a.v2.trim() || !a.v3.trim()));
+        const fallbackIdx = nextIdx !== -1 ? nextIdx : state.verbAnswers.findIndex(a => !a.v2.trim() || !a.v3.trim());
+        if (fallbackIdx !== -1) {
+          state.activeVerbIndex = fallbackIdx;
+          state.activeVerbField = !state.verbAnswers[fallbackIdx].v2.trim() ? "v2" : "v3";
+        }
+      }
+      saveSession();
+      renderVerbs();
+    }
+    function submitVerbs() {
+      let sc = 0;
+      VERBS_40.forEach((v, i) => {
+        if (v.v2.includes(state.verbAnswers[i].v2.trim().toLowerCase())) sc++;
+        if (v.v3.includes(state.verbAnswers[i].v3.trim().toLowerCase())) sc++;
+      });
+      state.verbsScore = sc;
+      state.verbsSubmitted = true;
+      document.getElementById("verbs-score-banner").textContent = "Score: " + sc + " / 80";
+      document.getElementById("verbs-score-banner").classList.remove("hidden");
+      document.getElementById("verbs-submit-btn").classList.add("hidden");
+      document.getElementById("verbs-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-verbs").classList.remove("hidden");
+      saveSession();
+      renderVerbs();
+      updateProgress();
+      showToast("Irregular Verbs (40) submitted!", "success");
+    }
+    function enableVerbsEdit() {
+      state.verbsSubmitted = false;
+      document.getElementById("verbs-score-banner").classList.add("hidden");
+      document.getElementById("verbs-submit-btn").classList.remove("hidden");
+      document.getElementById("verbs-edit-btn").classList.add("hidden");
+      saveSession();
+      renderVerbs();
+    }
+    function resetVerbs() {
+      state.verbAnswers = VERBS_40.map(() => ({ v2: "", v3: "" }));
+      state.verbsSubmitted = false;
+      state.verbsScore = 0;
+      state.activeVerbIndex = 0;
+      state.activeVerbField = "v2";
+      document.getElementById("verbs-score-banner").classList.add("hidden");
+      document.getElementById("verbs-submit-btn").classList.remove("hidden");
+      document.getElementById("verbs-edit-btn").classList.add("hidden");
+      document.getElementById("badge-verbs").classList.add("hidden");
+      saveSession();
+      renderVerbs();
+      updateProgress();
+      showToast("Irregular Verbs reset.", "info");
+    }
+
+    function renderPersonal() {
+      const list = document.getElementById("personal-questions-list");
+      list.innerHTML = "";
+      PERSONAL_QUESTIONS.forEach((q, i) => {
+        const d = document.createElement("div");
+        d.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2";
+        d.innerHTML = '<label class="block text-sm font-semibold">' + (i + 1) + '. ' + q + '</label>';
+        const t = document.createElement("textarea");
+        t.rows = 2;
+        t.disabled = state.personalSubmitted;
+        t.value = state.personalAnswers[i];
+        t.placeholder = "Write a full sentence...";
+        t.className = "w-full p-2.5 rounded-xl border border-amber-200 bg-white text-sm";
+        t.oninput = e => { state.personalAnswers[i] = e.target.value; saveSession(); };
+        d.appendChild(t);
+        list.appendChild(d);
+      });
+    }
+    function submitPersonal() {
+      if (state.personalAnswers.some(a => !a.trim())) return showToast("Answer all 10 personal questions.", "error");
+      state.personalSubmitted = true;
+      document.getElementById("personal-status-banner").classList.remove("hidden");
+      document.getElementById("personal-submit-btn").classList.add("hidden");
+      document.getElementById("personal-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-personal").classList.remove("hidden");
+      saveSession();
+      renderPersonal();
+      updateProgress();
+      showToast("Personal & Opinion submitted!", "success");
+    }
+    function enablePersonalEdit() {
+      state.personalSubmitted = false;
+      document.getElementById("personal-status-banner").classList.add("hidden");
+      document.getElementById("personal-submit-btn").classList.remove("hidden");
+      document.getElementById("personal-edit-btn").classList.add("hidden");
+      saveSession();
+      renderPersonal();
+    }
+    function resetPersonal() {
+      state.personalAnswers = Array(10).fill("");
+      state.personalSubmitted = false;
+      document.getElementById("personal-status-banner").classList.add("hidden");
+      document.getElementById("personal-submit-btn").classList.remove("hidden");
+      document.getElementById("personal-edit-btn").classList.add("hidden");
+      document.getElementById("badge-personal").classList.add("hidden");
+      saveSession();
+      renderPersonal();
+      updateProgress();
+      showToast("Personal / Opinion reset.", "info");
+    }
+
+    function handleWritingInput(v) {
+      state.writingText = v;
+      const wc = v.trim() ? v.trim().split(/\s+/).length : 0;
+      state.writingWordCount = wc;
+      saveSession();
+      document.getElementById("writing-word-count-badge").textContent = wc + " / 80 words";
+      const btn = document.getElementById("writing-submit-btn");
+      btn.disabled = wc < 80;
+      btn.className = wc >= 80 ? "px-6 py-3 rounded-2xl bg-clay text-white font-bold text-sm" : "px-6 py-3 rounded-2xl bg-stone-300 text-stone-500 font-bold text-sm cursor-not-allowed";
+    }
+    function submitWriting() {
+      state.writingSubmitted = true;
+      document.getElementById("writing-textarea").disabled = true;
+      document.getElementById("writing-submit-btn").classList.add("hidden");
+      document.getElementById("writing-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-writing").classList.remove("hidden");
+      saveSession();
+      showToast("Writing submitted!", "success");
+    }
+    function enableWritingEdit() {
+      state.writingSubmitted = false;
+      document.getElementById("writing-textarea").disabled = false;
+      document.getElementById("writing-submit-btn").classList.remove("hidden");
+      document.getElementById("writing-edit-btn").classList.add("hidden");
+      saveSession();
+    }
+    function resetWriting() {
+      state.writingText = "";
+      state.writingWordCount = 0;
+      state.writingSubmitted = false;
+      const ta = document.getElementById("writing-textarea");
+      ta.value = "";
+      ta.disabled = false;
+      handleWritingInput("");
+      document.getElementById("writing-submit-btn").classList.remove("hidden");
+      document.getElementById("writing-edit-btn").classList.add("hidden");
+      document.getElementById("badge-writing").classList.add("hidden");
+      saveSession();
+      showToast("Writing reset.", "info");
+    }
+
+    function currentSpeakingPrompt() { return PERSONAL_QUESTIONS[state.speakingIndex]; }
+    function renderSpeaking() {
+      document.getElementById("speaking-counter").textContent = (state.speakingIndex + 1) + " / 10";
+      document.getElementById("speaking-question-text").textContent = currentSpeakingPrompt();
+      document.getElementById("speaking-transcript-box").value = state.speakingAnswers[state.speakingIndex] || "";
+      const corrBox = document.getElementById("speaking-correction-box");
+      if (corrBox) corrBox.value = state.speakingCorrections[state.speakingIndex] || "";
+      const qKey = String(state.speakingIndex);
+      const url = state.speakingAudioUrls[qKey];
+      const player = document.getElementById("speaking-audio-player");
+      const playBtn = document.getElementById("speaking-playback-btn");
+      if (player && playBtn) {
+        if (url) {
+          player.src = url;
+          player.classList.remove("hidden");
+          playBtn.disabled = false;
+          playBtn.className = "px-4 py-2 rounded-xl bg-sage hover:bg-sageDark text-white text-xs font-bold cursor-pointer";
+        } else {
+          player.removeAttribute("src");
+          player.classList.add("hidden");
+          playBtn.disabled = true;
+          playBtn.className = "px-4 py-2 rounded-xl bg-stone-200 text-stone-400 text-xs font-bold cursor-not-allowed";
+        }
+      }
+      const banner = document.getElementById("speaking-status-banner");
+      const submitBtn = document.getElementById("speaking-submit-btn");
+      const editBtn = document.getElementById("speaking-edit-btn");
+      const recordBtn = document.getElementById("speaking-record-btn");
+      if (banner && submitBtn && editBtn) {
+        banner.classList.toggle("hidden", !state.speakingSubmitted);
+        submitBtn.classList.toggle("hidden", state.speakingSubmitted);
+        editBtn.classList.toggle("hidden", !state.speakingSubmitted);
+      }
+      if (corrBox) corrBox.disabled = state.speakingSubmitted;
+      if (recordBtn) {
+        recordBtn.disabled = state.speakingSubmitted;
+        recordBtn.className = state.speakingSubmitted
+          ? "px-4 py-2 rounded-xl bg-stone-200 text-stone-400 text-xs font-bold cursor-not-allowed"
+          : "px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs font-bold";
+      }
+    }
+    function playbackSpeakingAudio() {
+      const player = document.getElementById("speaking-audio-player");
+      if (player && player.src) { player.currentTime = 0; player.play().catch(() => {}); }
+    }
+    function resetSpeakingCurrent() {
+      const qKey = String(state.speakingIndex);
+      state.speakingAnswers[state.speakingIndex] = "";
+      state.speakingCorrections[state.speakingIndex] = "";
+      if (state.speakingAudioUrls[qKey]) {
+        try { URL.revokeObjectURL(state.speakingAudioUrls[qKey]); } catch (e) {}
+        delete state.speakingAudioUrls[qKey];
+      }
+      saveSession();
+      renderSpeaking();
+      document.getElementById("speaking-status-msg").textContent = "Cleared. Tap Record Answer to try again.";
+    }
+    function saveSpeakingCorrection(v) {
+      state.speakingCorrections[state.speakingIndex] = v;
+      document.getElementById("badge-speaking").classList.remove("hidden");
+      saveSession();
+    }
+    async function toggleSpeakingRecording() {
+      const btn = document.getElementById("speaking-record-btn");
+      const statusEl = document.getElementById("speaking-status-msg");
+      if (state.speakingSubmitted) return;
+
+      if (state.speakingRecording) {
+        state.speakingRecording = false;
+        try {
+          if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") state.mediaRecorder.stop();
+        } catch (e) {}
+        try {
+          if (state.speechRecognizer) state.speechRecognizer.stop();
+        } catch (e) {}
+        if (btn) {
+          btn.textContent = "🎙️ Record Answer";
+          btn.className = "px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs font-bold";
+        }
+        if (statusEl) statusEl.textContent = "Recording saved. Tap Playback to listen or submit when ready.";
+        return;
+      }
+
+      const qIdx = state.speakingIndex;
+      const qKey = String(qIdx);
+      state.mediaChunks = [];
+      let audioStarted = false;
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const recorder = new MediaRecorder(stream);
+          state.mediaRecorder = recorder;
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) state.mediaChunks.push(e.data);
+          };
+          recorder.onstop = () => {
+            try {
+              const blob = new Blob(state.mediaChunks, { type: recorder.mimeType || "audio/webm" });
+              if (state.speakingAudioUrls[qKey]) {
+                try { URL.revokeObjectURL(state.speakingAudioUrls[qKey]); } catch (err) {}
+              }
+              state.speakingAudioUrls[qKey] = URL.createObjectURL(blob);
+            } catch (err) {}
+            stream.getTracks().forEach(t => t.stop());
+            renderSpeaking();
+          };
+          recorder.start();
+          audioStarted = true;
+        } catch (err) {
+          showToast("Microphone access denied or unavailable.", "error");
+        }
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let speechStarted = false;
+      if (SpeechRec) {
+        try {
+          const rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.continuous = true;
+          rec.interimResults = true;
+          const existing = (state.speakingAnswers[qIdx] || "").trim();
+          rec.onresult = (event) => {
+            let transcript = "";
+            for (let i = 0; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript + " ";
+            }
+            const combined = (existing ? existing + " " : "") + transcript.trim();
+            state.speakingAnswers[qIdx] = combined;
+            const box = document.getElementById("speaking-transcript-box");
+            if (box && state.speakingIndex === qIdx) box.value = combined;
+            saveSession();
+          };
+          rec.onerror = () => {};
+          rec.start();
+          state.speechRecognizer = rec;
+          speechStarted = true;
+        } catch (err) {}
+      }
+
+      if (!audioStarted && !speechStarted) {
+        if (statusEl) statusEl.textContent = "Microphone recording is not supported or was blocked in this browser.";
+        return showToast("Could not start recording. Check microphone permissions.", "error");
+      }
+
+      state.speakingRecording = true;
+      if (btn) {
+        btn.textContent = "⏹️ Stop Recording";
+        btn.className = "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold animate-pulse";
+      }
+      if (statusEl) statusEl.textContent = "Listening... Speak your answer clearly, then tap Stop Recording.";
+    }
+    function submitSpeaking() {
+      const answered = state.speakingAnswers.filter((a, i) => (a && a.trim()) || (state.speakingCorrections[i] && state.speakingCorrections[i].trim())).length;
+      if (answered === 0) return showToast("Please record at least one speaking answer before submitting.", "error");
+      state.speakingSubmitted = true;
+      const banner = document.getElementById("speaking-status-banner");
+      if (banner) banner.textContent = "✓ Submitted (" + answered + " / 10)";
+      document.getElementById("badge-speaking").classList.remove("hidden");
+      saveSession();
+      renderSpeaking();
+      showToast("Speaking practice submitted!", "success");
+    }
+    function enableSpeakingEdit() { state.speakingSubmitted = false; saveSession(); renderSpeaking(); }
+    function nextSpeakingPrompt() { state.speakingIndex = (state.speakingIndex + 1) % 10; saveSession(); renderSpeaking(); }
+    function prevSpeakingPrompt() { state.speakingIndex = (state.speakingIndex - 1 + 10) % 10; saveSession(); renderSpeaking(); }
+
+    function updateProgress() {
+      const done = [state.quizSubmitted, state.builderSubmitted, state.personalSubmitted].filter(Boolean).length;
+      document.getElementById("header-progress-badge").textContent = done + " / 3 Required";
+    }
+
+    function updateSummary() {
+      const allDone = state.quizSubmitted && state.builderSubmitted && state.personalSubmitted;
+      const requiredTotal = state.quizScore + state.builderScore;
+      const pct = Math.round((requiredTotal / 25) * 100);
+      document.getElementById("summary-locked-banner").classList.toggle("hidden", allDone);
+      document.getElementById("report-student-name").textContent = state.studentName || "Student";
+      document.getElementById("report-date").textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      document.getElementById("report-quiz-score").textContent = state.quizScore + " / 15";
+      document.getElementById("report-builder-score").textContent = state.builderScore + " / 10";
+      document.getElementById("report-verbs-score").textContent = state.verbsSubmitted ? (state.verbsScore + " / 80") : "Not submitted";
+      document.getElementById("report-total-percent").textContent = pct + "% (" + requiredTotal + "/25)";
+
+      ["btn-share-whatsapp", "btn-save-pdf"].forEach(id => {
+        const b = document.getElementById(id);
+        b.disabled = !allDone;
+        b.className = allDone ? "flex-1 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold cursor-pointer shadow-md" : "flex-1 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold cursor-not-allowed";
+      });
+    }
+
+    function buildPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) return null;
+      const doc = new window.jspdf.jsPDF();
+      const total = state.quizScore + state.builderScore;
+      const maxTotal = 25;
+      const pct = Math.round((total / maxTotal) * 100);
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const contentWidth = pageWidth - margin * 2;
+      let y = 15;
+
+      function ensureSpace(needed) {
+        if (y + needed > pageHeight - 16) {
+          doc.addPage();
+          y = 18;
+        }
+      }
+
+      function addSectionBanner(title) {
+        ensureSpace(14);
+        doc.setFillColor(245, 239, 230);
+        doc.roundedRect(margin, y, contentWidth, 9, 2, 2, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(44, 42, 41);
+        doc.text(title, margin + 4, y + 6.2);
+        y += 14;
+      }
+
+      function addWrappedText(text, opts) {
+        const { font = "helvetica", style = "normal", size = 9.5, color = [44, 42, 41], lineHeight = 4.6, indent = 0, spaceAfter = 2.5 } = opts || {};
+        doc.setFont(font, style);
+        doc.setFontSize(size);
+        doc.setTextColor(color[0], color[1], color[2]);
+        const lines = doc.splitTextToSize(text, contentWidth - indent);
+        lines.forEach(line => {
+          ensureSpace(lineHeight + 2);
+          doc.text(line, margin + indent, y);
+          y += lineHeight;
+        });
+        y += spaceAfter;
+      }
+
+      doc.setFillColor(200, 109, 81);
+      doc.rect(0, 0, pageWidth, 34, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.setTextColor(255, 255, 255);
+      doc.text(STORY_TITLE + " - Complete Result", margin, 16);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text("English House 101 by Ahmad Dahlan (Alan)", margin, 25);
+
+      y = 44;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.setTextColor(44, 42, 41);
+      doc.text("Student: " + (state.studentName || "Student") + "   |   Required Score: " + total + "/" + maxTotal + " (" + pct + "%)", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(110, 106, 102);
+      doc.text("Date: " + new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + "   |   Quiz: " + state.quizScore + "/15   |   Builder: " + state.builderScore + "/10" + (state.verbsSubmitted ? "   |   Verbs (Opt): " + state.verbsScore + "/80" : ""), margin, y);
+      y += 8;
+
+      addSectionBanner("1. Reading Passage");
+      STORY_PARAGRAPHS.forEach(p => {
+        addWrappedText(p, { font: "times", size: 9.8, lineHeight: 4.7, spaceAfter: 3 });
+      });
+
+      y += 2;
+      addSectionBanner("2. Reading Comprehension (" + state.quizScore + " / 15)");
+      QUIZ_QUESTIONS.forEach((item, qi) => {
+        const picked = state.quizAnswers[qi];
+        const pickedText = picked !== null && picked !== undefined ? item.options[picked] : "(No answer)";
+        const correctText = item.options[item.answer];
+        const ok = picked === item.answer;
+        addWrappedText((qi + 1) + ". " + item.q, { style: "bold", size: 9.2, spaceAfter: 0.8 });
+        addWrappedText((ok ? "[OK] " : "[X] ") + "Your answer: " + pickedText + (ok ? "" : "   |   Correct: " + correctText), { size: 8.8, indent: 3, color: ok ? [22, 101, 52] : [185, 28, 28], spaceAfter: 2.5 });
+      });
+
+      y += 2;
+      addSectionBanner("3. Interactive Sentence Builder (" + state.builderScore + " / 10)");
+      BUILDER_ITEMS.forEach((item, idx) => {
+        const built = (state.builderTray[idx] || []).join(" ") || "(No answer)";
+        const target = item.target.join(" ");
+        const ok = built === target;
+        addWrappedText((idx + 1) + ". " + (ok ? "[OK] " : "[X] ") + built, { size: 9, color: ok ? [22, 101, 52] : [185, 28, 28], spaceAfter: ok ? 2 : 0.6 });
+        if (!ok) addWrappedText("Expected: " + target, { size: 8.5, indent: 4, color: [100, 100, 100], spaceAfter: 2.2 });
+      });
+
+      if (state.verbsSubmitted) {
+        y += 2;
+        addSectionBanner("4. Irregular Verbs Practice — Optional (" + state.verbsScore + " / 80)");
+        VERBS_40.forEach((v, i) => {
+          const a2 = (state.verbAnswers[i].v2 || "").trim() || "(blank)";
+          const a3 = (state.verbAnswers[i].v3 || "").trim() || "(blank)";
+          const ok2 = v.v2.includes(a2.toLowerCase());
+          const ok3 = v.v3.includes(a3.toLowerCase());
+          addWrappedText((i + 1) + ". " + v.v1 + "  ->  V2: " + a2 + (ok2 ? " [OK]" : " [" + v.v2[0] + "]") + "   |   V3: " + a3 + (ok3 ? " [OK]" : " [" + v.v3[0] + "]"), { size: 8.8, color: (ok2 && ok3) ? [22, 101, 52] : [185, 28, 28], lineHeight: 4.3, spaceAfter: 1.4 });
+        });
+      }
+
+      y += 2;
+      addSectionBanner("5. Personal & Opinion (10)");
+      PERSONAL_QUESTIONS.forEach((q, i) => {
+        addWrappedText((i + 1) + ". " + q, { style: "bold", size: 9, spaceAfter: 0.8 });
+        addWrappedText(state.personalAnswers[i] || "(No answer)", { size: 8.8, indent: 3, color: [60, 56, 53], spaceAfter: 2.5 });
+      });
+
+      if (state.writingText && state.writingText.trim()) {
+        y += 2;
+        addSectionBanner("6. Writing Practice (" + state.writingWordCount + " words)");
+        addWrappedText(state.writingText.trim(), { font: "times", size: 9.5, lineHeight: 4.6, spaceAfter: 3 });
+      }
+
+      const hasSpeaking = state.speakingAnswers.some((a, i) => (a && a.trim()) || (state.speakingCorrections[i] && state.speakingCorrections[i].trim()));
+      if (hasSpeaking) {
+        y += 2;
+        addSectionBanner("7. Speaking Practice (Transcripts & Corrections)");
+        PERSONAL_QUESTIONS.forEach((q, i) => {
+          const tr = (state.speakingAnswers[i] || "").trim();
+          const cr = (state.speakingCorrections[i] || "").trim();
+          if (!tr && !cr) return;
+          addWrappedText((i + 1) + ". " + q, { style: "bold", size: 9, spaceAfter: 0.8 });
+          if (tr) addWrappedText("Voice Transcript: " + tr, { size: 8.7, indent: 3, color: [60, 56, 53], spaceAfter: 0.8 });
+          if (cr) addWrappedText("Correction: " + cr, { size: 8.7, indent: 3, color: [168, 82, 56], spaceAfter: 2.2 });
+        });
+      }
+
+      return doc;
+    }
+
+    function sendResultsToGmail(actionName, doc) {
+      if (!scriptUrl) return;
+      let pdfBase64 = "";
+      if (doc && typeof doc.output === "function") {
+        pdfBase64 = (doc.output("datauristring").split(",")[1]) || "";
+      }
+      fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          lessonTitle: STORY_TITLE,
+          action: actionName,
+          studentName: state.studentName || "Student",
+          quizScore: state.quizScore + "/15",
+          builderScore: state.builderScore + "/10",
+          verbsScore: state.verbsSubmitted ? (state.verbsScore + "/80") : "Optional / Not submitted",
+          personalAnswers: state.personalAnswers.map((a, i) => (i + 1) + ". " + a).join("\n"),
+          writingText: state.writingSubmitted ? state.writingText : "",
+          pdfFileName: "Success_Luck_or_Hard_Work_" + (state.studentName || "Student").replace(/\W+/g, "_") + ".pdf",
+          pdfBase64
+        })
+      }).catch(() => {});
+    }
+
+    function savePDFToDevice() {
+      const doc = buildPDF();
+      sendResultsToGmail("Save PDF", doc);
+      if (doc) doc.save("Success_Luck_or_Hard_Work_Result.pdf");
+      showToast(scriptUrl ? "PDF saved & posted to /exec!" : "PDF saved!", "success");
+    }
+
+    function sendTestEmail() {
+      if (!scriptUrl) return showToast("Please configure a valid /exec URL.", "error");
+      const doc = buildPDF();
+      sendResultsToGmail("Test Email", doc);
+      showToast("Test POST sent to /exec! Check your Gmail inbox.", "success");
+    }
+
+    function shareOnWhatsAppAsPDF() {
+      const doc = buildPDF();
+      sendResultsToGmail("Share WhatsApp", doc);
+      if (doc) doc.save("Success_Luck_or_Hard_Work_Result.pdf");
+      const total = state.quizScore + state.builderScore;
+      const msg = encodeURIComponent("*Success: Luck or Hard Work? - Result*\nStudent: " + (state.studentName || "Student") + "\nRequired Total: " + total + "/25" + (state.verbsSubmitted ? ("\nIrregular Verbs (Optional): " + state.verbsScore + "/80") : ""));
+      window.open("https://wa.me/?text=" + msg, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
